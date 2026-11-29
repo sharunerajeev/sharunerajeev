@@ -6,13 +6,21 @@
 [![LinkedIn Badge](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sharunerajeev/)
 [![Figma Badge](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)](https://www.figma.com/@sharun)
 
-Hi there 👋!  
-I'm Sharun, Developer at Tata Consultancy Services. I am a self taught Full Stack Developer, currently working on my own projects. I am passionate about building things that live on the internet, and I love learning about new technologies and how to make them work for the good of the web.
+I’m Sharun, a software engineer at Tata Consultancy Services in Kochi, India. I work on full-stack development for enterprise insurance and use applied AI to improve developer workflows.
 
-- 🔭 I’m currently working on Personal Webpage.
-- 🌱 I’m currently learning Azure and Gen AI tools.
-- 💬 Ask me about Python or JavaScript.
-- 📫 How to reach me: [@sharun_rajeev](https://x.com/sharun_rajeev)
+## Personal website
+
+The portfolio covers my experience, selected projects, skills, and credentials. Edit the content in `src/index.html` and the styles in `src/style.scss`. The interaction entry point is `src/main.ts`, and the hero renderer loads separately from `src/hero-scene.ts`.
+
+```sh
+bun install
+bun run dev
+bun run check
+bun run build
+bun run preview
+```
+
+The production build goes to `dist/`. The GitHub Actions workflow publishes the build to GitHub Pages on pushes to `main` when the repository’s Pages source is set to **GitHub Actions**.
 
 ## 📈 GitHub Status
 
