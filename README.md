@@ -1,68 +1,41 @@
-![Sharun](https://user-images.githubusercontent.com/54183649/137182966-1ec794e8-59d6-4a74-ab4e-22bcb0cd7b9a.gif)
+<a href="https://sharunerajeev.github.io/sharunerajeev/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/profile/dark.png">
+    <img src="docs/profile/light.png" width="100%" alt="Sharun E Rajeev · Full-stack engineering and applied AI · Kochi, India">
+  </picture>
+</a>
 
-<!-- [![Website Badge](https://img.shields.io/badge/website-000000?style=for-the-badge&logo=About.me&logoColor=white)](https://sharunrajeev.github.io/Profile-page-frontend/) -->
+<p align="center">
+  <a href="https://sharunerajeev.github.io/sharunerajeev/"><strong>Portfolio</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/sharunerajeev/sharunerajeev/blob/main/src/public/Sharun-E-Rajeev.pdf">Résumé</a> &nbsp; · &nbsp;
+  <a href="https://www.linkedin.com/in/sharunerajeev/">LinkedIn</a> &nbsp; · &nbsp;
+  <a href="https://www.credly.com/users/sharunerajeev">Credentials</a> &nbsp; · &nbsp;
+  <a href="mailto:sharunerajeev@gmail.com">Email</a>
+</p>
 
-[![Twitter Badge](https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)](https://twitter.com/sharun_rajeev)
-[![LinkedIn Badge](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sharunerajeev/)
-[![Figma Badge](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)](https://www.figma.com/@sharun)
+## Hi, I’m Sharun 👋
 
-I’m Sharun, a software engineer at Tata Consultancy Services in Kochi, India. I work on full-stack development for enterprise insurance and use applied AI to improve developer workflows.
+I’m a software engineer at **Tata Consultancy Services** in Kochi, India. I build Angular interfaces and Node.js services that help people manage insurance policies, invoices and claims.
 
-## Personal website
+I also lead a developer productivity initiative at TCS. My team uses GitHub Copilot, custom agents and the Model Context Protocol (MCP) to automate repetitive engineering tasks. We delivered **20% more work than planned** against our traditional estimates.
 
-The portfolio covers my experience, selected projects, skills, and credentials. Edit the content in `src/index.html` and the styles in `src/style.scss`. The interaction entry point is `src/main.ts`, and the hero renderer loads separately from `src/hero-scene.ts`.
+## Explore my code
 
-```sh
-bun install
-bun run dev
-bun run check
-bun run build
-bun run preview
-```
+| Project | What I built | Start here |
+| --- | --- | --- |
+| [AI-Lady](https://github.com/sharunerajeev/AI-Lady) | A FastAPI chat assistant that retrieves FAQs and supports local Ollama or hosted Azure OpenAI inference. | [AI service](https://github.com/sharunerajeev/AI-Lady/blob/main/app/services/ai_service.py) |
+| [LascadeAPI](https://github.com/sharunrajeev/LascadeAPI) | A TypeScript API that hands CSV processing to a Bull queue so requests can return before the work finishes. | [Job queue](https://github.com/sharunrajeev/LascadeAPI/blob/main/src/utils/queue.ts) |
+| [Student Management System](https://github.com/sharunrajeev/studentManagementSystem) | A Django and PostgreSQL app for managing student records and academic marks. | [Data models](https://github.com/sharunrajeev/studentManagementSystem/blob/master/owner/models.py) |
+| [Portfolio](https://sharunerajeev.github.io/sharunerajeev/) | An interactive portfolio with a searchable command palette and a Three.js scene that loads when the portrait comes into view. | [3D scene](src/hero-scene.ts) |
 
-The production build goes to `dist/`. The GitHub Actions workflow publishes the build to GitHub Pages on pushes to `main` when the repository’s Pages source is set to **GitHub Actions**.
+## Tools I use
 
-## 📈 GitHub Status
+- **Web** · TypeScript, Angular, React, Next.js, Node.js, Express
+- **AI and data** · Python, FastAPI, LangChain, Ollama, SQL Server, MongoDB
+- **Delivery and testing** · Azure, AWS, Docker, Kubernetes, GitHub Actions, Jest, Pytest
 
-[![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=sharunerajeev&layout=compact)](https://github.com/sharunerajeev)
+I’d love to hear how you’re using AI in your development workflow. [Send me an email](mailto:sharunerajeev@gmail.com) or [connect on LinkedIn](https://www.linkedin.com/in/sharunerajeev/).
 
-![Sharun's GitHub stats](https://github-readme-stats.vercel.app/api?username=sharunerajeev&show_icons=true&theme=default)
+---
 
-[![Sharun's wakatime stats](https://github-readme-streak-stats.herokuapp.com/?user=sharunerajeev)](https://wakatime.com/@sharunerajeev)
-
-<!-- ## 💻 Coding Time
-[![Sharun's wakatime stats](https://github-readme-stats.vercel.app/api/wakatime?username=sharunrajeev)](https://wakatime.com/@sharunrajeev) -->
-
-## 🧠 Skills
-
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS#](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JS](https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
-![Python](https://img.shields.io/badge/Python-FFD43B?style=for-the-badge&logo=python&logoColor=darkgreen)
-![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
-![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=java&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-00000F?style=for-the-badge&logo=mysql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
-![NodeJS](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
-![RUST](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)
-![Gatsby](https://img.shields.io/badge/Gatsby-663399?style=for-the-badge&logo=gatsby&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFBn)
-![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![Bootstrap](https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white)
-![jQuery](https://img.shields.io/badge/jQuery-0769AD?style=for-the-badge&logo=jquery&logoColor=white)
-![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=green)
-![NextJS](https://img.shields.io/badge/next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![Brave](https://img.shields.io/badge/Brave-FF1B2D?style=for-the-badge&logo=Brave&logoColor=white)
-![Firefox](https://img.shields.io/badge/Firefox_Browser-FF7139?style=for-the-badge&logo=Firefox-Browser&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux_Mint-87CF3E?style=for-the-badge&logo=linux-mint&logoColor=white)
-![VSCODE](https://img.shields.io/badge/Visual_Studio_Code-0078D4?style=for-the-badge&logo=visual%20studio%20code&logoColor=white)
-![Strapi](https://img.shields.io/badge/strapi-2e7eea?style=for-the-badge&logo=strapi&logoColor=white)
-![Nginx](https://img.shields.io/badge/Nginx-009639?style=for-the-badge&logo=nginx&logoColor=white)
-![Figma](https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white)
-![AdobeXD](https://img.shields.io/badge/Adobe%20XD-470137?style=for-the-badge&logo=Adobe%20XD&logoColor=#FF61F6)
-![Udemy](https://img.shields.io/badge/Udemy-EC5252?style=for-the-badge&logo=Udemy&logoColor=white)
-![Coursera](https://img.shields.io/badge/Coursera-0056D2?style=for-the-badge&logo=Coursera&logoColor=white)
+[Run this portfolio locally](docs/website.md) · [Read the project case studies](https://sharunerajeev.github.io/sharunerajeev/#projects)
