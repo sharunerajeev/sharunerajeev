@@ -1,3 +1,4 @@
+import { initializeActivity, initializeExplorer } from './explore';
 import { scroll, spring } from 'motion';
 import { animate } from 'motion/mini';
 import { mountCardGlow } from './card-glow';
@@ -12,58 +13,44 @@ const pointerMotion = matchMedia(
 // The head script applies the saved appearance before paint. This control keeps it in sync.
 function initializeTheme() {
   const themeButton = document.querySelector<HTMLButtonElement>('#theme');
-  const themeIcon = themeButton?.querySelector('use');
   const themeStatus = document.querySelector('#theme-status');
-  const appearances = [
-    { value: 'system', name: 'System', icon: 'system' },
-    { value: 'light', name: 'Light', icon: 'sun' },
-    { value: 'dark', name: 'Dark', icon: 'moon' },
-  ];
+  const prefersDark = matchMedia('(prefers-color-scheme: dark)');
+  if (!themeButton) return;
 
-  if (!themeButton || !themeIcon) return;
-
-  const iconFile = themeIcon.getAttribute('href')?.split('#')[0];
-  let selected = Math.max(
-    0,
-    appearances.findIndex(({ value }) => value === root.dataset.theme)
-  );
-
+  const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : prefersDark.matches);
   const renderTheme = () => {
-    const current = appearances[selected];
-    const next = appearances[(selected + 1) % appearances.length];
-    const label = `Appearance is ${current.name}. Switch to ${next.name}.`;
-    if (iconFile) themeIcon.setAttribute('href', `${iconFile}#${current.icon}`);
+    const label = isDark() ? 'Switch to light theme' : 'Switch to dark theme';
     themeButton.setAttribute('aria-label', label);
     themeButton.title = label;
   };
 
-  renderTheme();
-  themeButton.hidden = false;
-  themeButton.addEventListener('click', () => {
-    selected = (selected + 1) % appearances.length;
-    const { value, name } = appearances[selected];
-
-    if (value === 'system') {
-      delete root.dataset.theme;
-    } else {
-      root.dataset.theme = value;
-    }
-
+  const changeTheme = (value: 'light' | 'dark' | 'system') => {
+    const apply = () => {
+      if (value === 'system') delete root.dataset.theme;
+      else root.dataset.theme = value;
+      renderTheme();
+      if (themeStatus) themeStatus.textContent = value + ' appearance selected.';
+    };
+    if (!reducedMotion.matches && document.startViewTransition) {
+      const rect = themeButton.getBoundingClientRect();
+      root.style.setProperty(
+        '--origin',
+        rect.left + rect.width / 2 + 'px ' + (rect.top + rect.height / 2) + 'px'
+      );
+      document.startViewTransition(apply);
+    } else apply();
     try {
       localStorage.setItem('portfolio-theme', value);
     } catch {
       // The selected theme still applies to the current page.
     }
-    renderTheme();
-    if (!reducedMotion.matches && themeIcon.parentElement) {
-      animate(
-        themeIcon.parentElement,
-        { opacity: [0.45, 1], transform: ['rotate(-23deg) scale(0.76)', 'rotate(0deg) scale(1)'] },
-        { ...uiSpring, opacity: { duration: 0.18 } }
-      );
-    }
-    if (themeStatus) themeStatus.textContent = `${name} appearance selected.`;
-  });
+  };
+
+  renderTheme();
+  prefersDark.addEventListener('change', renderTheme);
+  themeButton.hidden = false;
+  themeButton.addEventListener('click', () => changeTheme(isDark() ? 'light' : 'dark'));
+  return () => changeTheme('system');
 }
 
 // Keep the responsive menu, docked header, and current-section state coordinated.
@@ -80,7 +67,7 @@ function initializeHeader() {
       return section ? [{ link, section }] : [];
     }
   );
-  const compact = matchMedia('(max-width: 900px)');
+  const compact = matchMedia('(max-width: 1000px)');
   const menuIcon = menuButton.querySelector('use');
   const iconFile = menuIcon?.getAttribute('href')?.split('#')[0];
   const setMenu = (open: boolean) => {
@@ -227,14 +214,14 @@ function initializeTypewriter() {
   if (!heroType || reducedMotion.matches) return;
 
   const first = heroType.textContent ?? '';
-  const phrases = [first, 'With applied AI.', first];
+  const phrases = [first, 'AI tool builder.', 'Team lead.', first];
   const frames = phrases.flatMap((phrase, index) =>
     Array.from({ length: phrase.length + 1 }, (_, length) => ({
       text: phrase.slice(0, length),
-      delay: length === phrase.length && index < phrases.length - 1 ? 980 : 42,
+      delay: length === phrase.length && index < phrases.length - 1 ? 2250 : 35,
     }))
   );
-  let frameIndex = 0;
+  let frameIndex = first.length;
   let timer = 0;
 
   const finishTyping = () => {
@@ -409,7 +396,9 @@ function initializeReveals() {
     });
 }
 
-initializeTheme();
+const followSystem = initializeTheme();
+initializeActivity();
+initializeExplorer(followSystem);
 initializeHeader();
 initializeHeroScene();
 initializeTypewriter();

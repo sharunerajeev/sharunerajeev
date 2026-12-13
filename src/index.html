@@ -8,6 +8,19 @@
       name="description"
       content="Sharun E Rajeev is a software engineer in Kochi, India, working on enterprise full-stack development, applied AI, and developer productivity."
     />
+    <link rel="icon" href="%BASE_URL%icons/mark.svg" />
+    <meta property="og:image" content="https://sharunerajeev.github.io/sharunerajeev/social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sharun E Rajeev",
+        "jobTitle": "Software Engineer",
+        "url": "https://sharunerajeev.github.io/sharunerajeev/",
+        "sameAs": ["https://github.com/sharunerajeev", "https://www.linkedin.com/in/sharunerajeev/"]
+      }
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Sharun E Rajeev · Software Engineer" />
     <meta
@@ -37,7 +50,9 @@
     <!-- The header switches from a top bar to a dock as the page scrolls. -->
     <header class="site-header">
       <div class="wrap header-layout">
-        <a class="brand" href="#home" aria-current="location">Sharun E Rajeev</a>
+        <a class="brand" href="#home" aria-current="location"
+          ><span class="brand-symbol" aria-hidden="true">&lt;/&gt;</span>Sharun E Rajeev</a
+        >
         <button
           class="menu-toggle icon-button"
           type="button"
@@ -59,14 +74,50 @@
           <a href="#contact">Contact</a>
         </nav>
         <button
+          id="launcher"
+          class="icon-button"
+          hidden
+          aria-label="Search portfolio and commands"
+          aria-keyshortcuts="Control+k Meta+k"
+          aria-haspopup="dialog"
+        >
+          <svg
+            class="ui-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="10" cy="10" r="7" />
+            <path d="m15 15 6 6" /></svg
+          ><kbd>Ctrl K</kbd>
+        </button>
+        <button
           id="theme"
           class="theme-button icon-button"
           type="button"
           aria-label="Appearance"
           hidden
         >
-          <svg class="ui-icon" aria-hidden="true" focusable="false">
-            <use href="%BASE_URL%icons/ui.svg#system"></use>
+          <svg
+            class="ui-icon"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <g class="theme-sun">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+              />
+            </g>
+            <path class="theme-moon" d="M20.5 15.3A8.9 8.9 0 0 1 8.7 3.5 9 9 0 1 0 20.5 15.3Z" />
           </svg>
         </button>
         <span id="theme-status" class="sr-only" role="status"></span>
@@ -77,17 +128,17 @@
       <!-- Keep the headline and portraits usable without JavaScript. WebGL is optional. -->
       <section id="home" class="hero" aria-labelledby="home-title">
         <div class="hero-copy">
-          <p class="hero-role">Software engineer <span aria-hidden="true">·</span> Kochi, India</p>
+          <p class="hero-role">Kochi, India <span id="clock"></span></p>
           <h1 id="home-title">
-            <span class="sr-only">I build software across the stack with applied AI</span>
-            <span aria-hidden="true">I build software.</span>
+            Hi, I’m Sharun<span class="period">.</span>
+            <span class="sr-only">Full-stack engineer and AI developer</span>
             <span class="hero-type" aria-hidden="true"
-              ><span id="hero-type-text">Across the stack.</span></span
+              ><span id="hero-type-text">Full-stack engineer.</span></span
             >
           </h1>
           <p class="hero-description">
-            I build enterprise software at Tata Consultancy Services and develop AI tools that help
-            engineering teams ship more effectively.
+            I build insurance software at TCS and create AI tools that help developers spend less
+            time on repetitive work.
           </p>
           <div class="actions">
             <a class="button button-primary" href="#projects">
@@ -96,10 +147,17 @@
                 <use href="%BASE_URL%icons/ui.svg#arrow-down"></use>
               </svg>
             </a>
-            <a class="button button-tonal" href="https://github.com/sharunerajeev">
-              GitHub
-              <svg class="ui-icon" aria-hidden="true" focusable="false">
-                <use href="%BASE_URL%icons/ui.svg#arrow-out"></use>
+            <a class="button button-tonal" href="%BASE_URL%Sharun-E-Rajeev.pdf" download>
+              Download résumé
+              <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                />
               </svg>
             </a>
           </div>
@@ -124,6 +182,13 @@
               height="864"
             />
           </div>
+          <span class="satellite" aria-hidden="true"
+            ><svg><use href="%BASE_URL%icons/tech.svg#angular"></use></svg></span
+          ><span class="satellite" aria-hidden="true"
+            ><svg><use href="%BASE_URL%icons/tech.svg#python"></use></svg></span
+          ><span class="satellite" aria-hidden="true"
+            ><svg><use href="%BASE_URL%icons/tech.svg#nodedotjs"></use></svg
+          ></span>
         </div>
       </section>
 
@@ -131,6 +196,14 @@
       <dl class="impact" aria-label="Engineering impact" data-metrics>
         <div data-glass>
           <dt>
+            <svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                stroke="currentColor"
+                fill="none"
+                stroke-width="1.8"
+                d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z M8 11l3 3 5-5"
+              />
+            </svg>
             Up to
             <strong
               ><span class="sr-only">85</span
@@ -141,15 +214,21 @@
         </div>
         <div data-glass>
           <dt>
+            <svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="%BASE_URL%icons/ui.svg#spark"></use>
+            </svg>
             <strong
               ><span class="sr-only">20</span
               ><span class="metric-value" aria-hidden="true">20</span>%</strong
             >
           </dt>
-          <dd>More delivered against traditional estimates in a team AI initiative</dd>
+          <dd>More work delivered than estimated with AI-assisted development</dd>
         </div>
         <div data-glass>
           <dt>
+            <svg class="metric-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <use href="%BASE_URL%icons/ui.svg#code"></use>
+            </svg>
             <strong
               ><span class="sr-only">3</span
               ><span class="metric-value" aria-hidden="true">3</span>+</strong
@@ -239,7 +318,7 @@
               alt=""
               width="600"
               height="384"
-              loading="lazy"
+              loading="eager"
               decoding="async"
             />
           </div>
@@ -255,12 +334,37 @@
               <li>Ollama</li>
               <li>SQLite</li>
             </ul>
-            <a class="text-link" href="https://github.com/sharunerajeev/AI-Lady">
-              View AI-Lady on GitHub
-              <svg class="ui-icon" aria-hidden="true" focusable="false">
-                <use href="%BASE_URL%icons/ui.svg#arrow-out"></use>
-              </svg>
-            </a>
+            <div class="actions">
+              <button class="button button-tonal study" hidden>
+                Case study <span aria-hidden="true">↗</span></button
+              ><a class="text-link" href="https://github.com/sharunerajeev/AI-Lady">
+                Source code
+                <svg class="ui-icon" aria-hidden="true" focusable="false">
+                  <use href="%BASE_URL%icons/ui.svg#arrow-out"></use>
+                </svg>
+              </a>
+            </div>
+            <template
+              ><p class="eyebrow">Project case study</p>
+              <h2>AI-Lady</h2>
+              <p>
+                How can a chat assistant answer recurring questions and keep separate conversations
+                intact?
+              </p>
+              <div class="flow">Browser → FastAPI → FAQ lookup + model → Reply</div>
+              <h3>What I built</h3>
+              <p>
+                I built a multi-session chat interface and stored conversation history in SQLite
+                using async SQLAlchemy. Keyword matching brings relevant FAQ entries into the
+                conversation. Rule-based responses cover fallback cases.
+              </p>
+              <h3>Design decision</h3>
+              <p>
+                Running Ollama locally keeps inference on the host machine but requires local
+                compute. Azure OpenAI offers a hosted option. Docker Compose brings the services up
+                together.
+              </p></template
+            >
           </div>
         </article>
         <div class="project-grid">
@@ -272,7 +376,7 @@
                 alt=""
                 width="600"
                 height="384"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
               />
             </div>
@@ -288,12 +392,36 @@
                 <li>Express</li>
                 <li>Bull</li>
               </ul>
-              <a class="text-link" href="https://github.com/sharunrajeev/LascadeAPI">
-                View LascadeAPI on GitHub
-                <svg class="ui-icon" aria-hidden="true" focusable="false">
-                  <use href="%BASE_URL%icons/ui.svg#arrow-out"></use>
-                </svg>
-              </a>
+              <div class="actions">
+                <button class="button button-tonal study" hidden>
+                  Case study <span aria-hidden="true">↗</span></button
+                ><a class="text-link" href="https://github.com/sharunrajeev/LascadeAPI">
+                  Source code
+                  <svg class="ui-icon" aria-hidden="true" focusable="false">
+                    <use href="%BASE_URL%icons/ui.svg#arrow-out"></use>
+                  </svg>
+                </a>
+              </div>
+              <template
+                ><p class="eyebrow">Project case study</p>
+                <h2>LascadeAPI</h2>
+                <p>
+                  How can an API accept work without keeping a request open while a background job
+                  runs?
+                </p>
+                <div class="flow">Express → Bull queue → Worker</div>
+                <h3>What I built</h3>
+                <p>
+                  I built TypeScript REST endpoints backed by MongoDB and used Bull to process jobs
+                  asynchronously. I wrote Jest tests for the backend.
+                </p>
+                <h3>Design decision</h3>
+                <p>
+                  A queued job separates request latency from processing time. The trade-off is that
+                  accepting a job and completing it are different outcomes. A client needs a way to
+                  tell them apart.
+                </p></template
+              >
             </div>
           </article>
           <article class="project" data-glass data-reveal>
@@ -304,7 +432,7 @@
                 alt=""
                 width="720"
                 height="460"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
               />
             </div>
@@ -320,14 +448,54 @@
                 <li>Python</li>
                 <li>PostgreSQL</li>
               </ul>
-              <a class="text-link" href="https://github.com/sharunrajeev/studentManagementSystem">
-                View Student Management System on GitHub
-                <svg class="ui-icon" aria-hidden="true" focusable="false">
-                  <use href="%BASE_URL%icons/ui.svg#arrow-out"></use>
-                </svg>
-              </a>
+              <div class="actions">
+                <button class="button button-tonal study" hidden>
+                  Case study <span aria-hidden="true">↗</span></button
+                ><a
+                  class="text-link"
+                  href="https://github.com/sharunrajeev/studentManagementSystem"
+                >
+                  Source code
+                  <svg class="ui-icon" aria-hidden="true" focusable="false">
+                    <use href="%BASE_URL%icons/ui.svg#arrow-out"></use>
+                  </svg>
+                </a>
+              </div>
+              <template
+                ><p class="eyebrow">Project case study</p>
+                <h2>Student Management System</h2>
+                <p>
+                  How can a school keep academic marks connected to the right student as records
+                  change?
+                </p>
+                <div class="flow">Student record → Academic marks → PostgreSQL</div>
+                <h3>What I built</h3>
+                <p>
+                  I worked on a Django application for managing student records and grades. As team
+                  lead at Team FLG, I gathered requirements from stakeholders and translated them
+                  into development tasks.
+                </p>
+                <h3>Design decision</h3>
+                <p>
+                  A relational database fits records that belong together. A stable student
+                  identifier keeps the link to academic marks intact even when a display name
+                  changes.
+                </p></template
+              >
             </div>
           </article>
+        </div>
+      </section>
+
+      <!-- Public data is refreshed during deployment, with no runtime API dependency. -->
+      <section hidden class="section" id="activity" aria-labelledby="activity-title">
+        <div class="section-heading section-heading-inline">
+          <h2 id="activity-title">GitHub activity</h2>
+          <a class="text-link" href="https://github.com/sharunerajeev">@sharunerajeev ↗</a>
+        </div>
+        <div class="activity-panel" data-glass data-reveal>
+          <div id="repositories"></div>
+          <p id="activity-summary"></p>
         </div>
       </section>
 
@@ -716,6 +884,29 @@
           <use href="%BASE_URL%icons/ui.svg#arrow-up"></use></svg
       ></a>
     </footer>
+    <!-- Native dialogs provide focus containment and Escape handling. -->
+    <div role="status" id="notice"></div>
+    <dialog id="reader" aria-labelledby="study-title">
+      <form method="dialog">
+        <button class="icon-button" aria-label="Close case study">×</button>
+      </form>
+      <article></article>
+    </dialog>
+    <dialog id="commands" aria-label="Command palette">
+      <input
+        role="combobox"
+        aria-expanded="true"
+        aria-controls="results"
+        aria-autocomplete="list"
+        aria-label="Search skills, actions and sections"
+        placeholder="Search skills, projects, actions…"
+        type="search"
+        autocomplete="off"
+        autofocus
+      />
+      <div id="results" role="listbox" aria-label="Matches"></div>
+      <footer>↑ ↓ Navigate &nbsp; ↵ Select <button type="button">Close · Esc</button></footer>
+    </dialog>
     <script type="module" src="./main.ts"></script>
   </body>
 </html>
