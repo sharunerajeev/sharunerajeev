@@ -2,6 +2,8 @@
 name: Deploy static content to Pages
 
 on:
+  schedule:
+    - cron: "17 4 * * 1"
   # Runs on pushes targeting the default branch
   push:
     branches: ['main']
@@ -39,6 +41,10 @@ jobs:
           bun-version: latest
       - name: Install dependencies
         run: bun install --frozen-lockfile
+      - name: Refresh public GitHub activity
+        run: bun scripts/activity.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Check TypeScript
         run: bun run check
       - name: Build site
